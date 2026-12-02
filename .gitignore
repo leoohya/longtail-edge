@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+.DS_Store
+# Generated runtime data — never committed (regenerate, see README):
+data/live.json
+data/decision-log.json

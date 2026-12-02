@@ -1,0 +1,22 @@
+{
+  "description": "Solana long-tail token screener with backtested dip-bounce signals \u2014 Long Tail hackathon (CoinGecko API x Superteam), Trading Tools track",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "longtail-edge",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "fixtures": "node scripts/generate-fixtures.js",
+    "start": "node server.js",
+    "test": "node --test test/backtest.test.js test/decision-log.test.js",
+    "sync-live": "python3 scripts/sync-live.py",
+    "sync-live-force": "python3 scripts/sync-live.py --force",
+    "screenshots": "node scripts/screenshot.mjs",
+    "export-static": "node scripts/export-static.mjs",
+    "verify-static": "node scripts/verify-static.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

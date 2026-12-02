@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongTail Edge — Solana long-tail screener with backtested signals</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>LongTail <span class="edge">Edge</span></h1>
+  <p class="subtitle">Solana long-tail token screener — every signal ships with its backtest.
+    Dip-bounce mean reversion on CoinGecko onchain data.</p>
+  <div class="badges">
+    <span class="badge track">Trading Tools track</span>
+    <span class="badge" id="source-badge">loading…</span>
+    <span class="badge" id="deadline-badge">Deadline: 15 Dec 2026 23:59 UTC</span>
+    <span class="badge" id="strategy-badge">Strategy: dip-bounce · 15m bars · TP +100bps / SL −150bps</span>
+  </div>
+</header>
+
+<div id="markets">Loading markets…</div>
+
+<main>
+  <div class="controls">
+    <div class="tabs">
+      <button class="tab active" data-kind="trending">Trending pools</button>
+      <button class="tab" data-kind="new">New pools</button>
+      <button class="tab" data-kind="decisions">Decision log</button>
+    </div>
+    <label>Min liquidity $
+      <input id="min-liq" type="number" value="5000" step="1000" min="0" style="width: 100px">
+    </label>
+    <label>Sort
+      <select id="sort">
+        <option value="pnl">Backtest PnL ↓</option>
+        <option value="winrate">Win rate ↓</option>
+        <option value="dd">Max drawdown ↑</option>
+        <option value="liq">Liquidity ↓</option>
+        <option value="vol">Volume 24h ↓</option>
+      </select>
+    </label>
+    <span class="hint">Click a row for the full backtest, charts, traders &amp; holders.</span>
+  </div>
+
+  <div id="table-wrap"><div class="loading">Loading screener…</div></div>
+
+  <section id="detail" class="hidden"></section>
+</main>
+
+<footer>
+  Market data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> ·
+  LongTail Edge — entry for the Long Tail hackathon (CoinGecko API × Superteam).
+  Signals are backtests over historical OHLCV, not financial advice.
+  <span id="mock-note"></span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
