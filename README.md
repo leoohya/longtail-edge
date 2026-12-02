@@ -94,7 +94,7 @@ these calls — no other price source exists in the project:
 | `GET /onchain/networks/solana/pools/{address}/ohlcv/minute?aggregate=15&limit=1000&currency=usd` | 15-minute bars each backtest runs on (only `day`/`hour`/`minute` are valid timeframes — `minute15`/`15m` return HTTP 400) |
 | `GET /onchain/networks/solana/tokens/{address}/top_traders` | Top-trader table: trades, volume, realized + unrealized PnL |
 | `GET /onchain/networks/solana/tokens/{address}/top_holders` | Holder-concentration bars (top-10 %) |
-| `GET /coins/markets?vs_currency=usd&ids=solana,bitcoin,ethereum,bonk,jupiter,dogwifcoin` | Markets strip (BTC/ETH/SOL/BONK/JUP/WIF) |
+| `GET /coins/markets?vs_currency=usd&ids=solana,bitcoin,ethereum,bonk,jupiter-exchange-solana,dogwifcoin` | Markets strip (BTC/ETH/SOL/BONK/JUP/WIF) |
 
 Market data by [CoinGecko](https://www.coingecko.com) — attributed in the
 dashboard footer on every page, and here. The field shapes above were

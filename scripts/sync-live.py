@@ -56,7 +56,7 @@ LOCK_STALE_S = 180
 # this never reach the screener table, so don't spend API calls on them.
 MIN_LIQUIDITY_USD = 5_000
 
-MARKET_IDS = "solana,bitcoin,ethereum,bonk,jupiter,dogwifcoin"
+MARKET_IDS = "solana,bitcoin,ethereum,bonk,jupiter-exchange-solana,dogwifcoin"
 
 # The API answers slowly (~0.7s/call) but the Analyst plan allows
 # 500 calls/min, so detail fetches run in parallel. 10 workers keep a

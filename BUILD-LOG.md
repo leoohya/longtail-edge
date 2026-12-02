@@ -1,5 +1,42 @@
 # LongTail Edge — Build Log
 
+## 2026-12-02 ~08:25 WIB — markets-strip coin-id fix + republish
+
+**Done**
+
+- **Root cause**: the markets strip requested CoinGecko id `jupiter`,
+  which resolves to a tiny token called "Jupiter Project" (mcap $167k,
+  price $0.000167) — not Jupiter (JUP). Verified with the registered
+  `custom.coingecko` connection (`/search` + `/coins/markets`):
+  the real Jupiter is id `jupiter-exchange-solana` (mcap rank 76,
+  price $0.239, mcap $794M). BONK's id `bonk` was correct all along —
+  $0.00000212 / mcap $187M (rank 158) is the real BONK price; the
+  earlier suspicion about BONK was unfounded.
+- **Fix**: `jupiter` → `jupiter-exchange-solana` in `lib/coingecko.js`
+  (`getMarkets` ids) and `scripts/sync-live.py` (`MARKET_IDS`), plus the
+  endpoint documented in `README.md`. Mock fixtures left alone (the
+  generator is time-dependent; regenerating would rewrite every OHLCV
+  timestamp for no benefit — the fixture id is only a mock label).
+- **Republish**: `npm run sync-live && npm run export-static` — fresh
+  snapshot 08:25 WIB, 0 sync errors. Local render check of the strip:
+  BTC $59,716, ETH $1,660.2, SOL $72.26, JUP $0.2391, BONK $0.00000212,
+  WIF $0.1363. Tests pass, `verify-static` all checks pass.
+- **Push**: text files repushed to `leoohya/longtail-edge` (main) via
+  `github push-files` (see sync record), including the new
+  `docs/demo-script.md` and `scripts/record-demo.mjs`. `demo-video.mp4`
+  stays out of the repo (large binary). Remote head at push time was
+  `1c85a9d` (browser PNG commit); reconciled per snapshot-push.md —
+  that commit touched only `docs/screenshots/*.png`, so no text-path
+  divergence.
+
+**Still open**
+
+- Demo video upload (YouTube/Loom/X) — user choice; file at
+  `~/workspace/long-tail-hackathon/demo-video.mp4` (150.1s, recorded
+  with the strip hidden; a re-record with the fixed strip is optional).
+- Submission text + Superteam Earn submit (target 14 Dec; user
+  presses submit).
+
 ## 2026-12-02 ~08:05–08:15 WIB — static GitHub Pages export + local repo (this session)
 
 **Done**
@@ -282,3 +319,52 @@
   submit; detailed requirements now verified — see REQUIREMENTS.md).
 - (Paper-trade tracker / decision log: DONE 2 Dec ~08:00 WIB, see the
   session above — experimental.)
+
+## 2026-12-02 ~08:20–08:30 WIB — demo video (this session)
+
+**Done**
+
+- **Demo video**: `~/workspace/long-tail-hackathon/demo-video.mp4`
+  (MP4, 1280x720, H.264 + AAC, 150.1s ≈ 2:30, 10.6 MB, under the 3-min
+  limit). NOT committed to the repo (large binary; the user uploads it
+  themselves). Script: `docs/demo-script.md`. Recording script:
+  `scripts/record-demo.mjs`; assembly: `video-work/assemble.sh`.
+- **Footage**: one continuous Playwright screen recording of the real
+  demo, timed to the narration (scene boundaries measured from the TTS
+  durations: hook 17.2s, screener 35.3s, detail 39.2s, decision log
+  20.6s, API/Solana 17.6s, end card 17.9s). Verified frame by frame:
+  trending screener (SICLA +79.4%, SI/NVDAx +43.8%, JOB BUY), JOB
+  detail (161 trades, 56% win, +9.5%, 33.0% DD, charts, trades, top
+  traders), decision log (9 entries, all open), footer attribution
+  ("Market data by CoinGecko"), end card with demo + repo links.
+- **Narration**: English voiceover, one voice (Helio), 6 segments
+  generated with the spoken-audio TTS, muxed with ffmpeg.
+- **Footage source note**: headless Chromium on this VM cannot reach the
+  public internet (ERR_TUNNEL_CONNECTION_FAILED, even with the egress
+  proxy configured — curl confirms the public demo itself returns
+  HTTP 200). So the recording served the EXACT deployed files locally
+  (`python3 -m http.server` on `docs/` — same HTML/JS/CSS/data.json
+  GitHub Pages serves). Pixel-identical to the public demo, same
+  08:05 WIB snapshot the narration describes; browser chrome is not in
+  the frame. The deployed demo was not modified. Local server stopped
+  after the recording.
+
+**Markets-strip verdict (re-checked before filming)**
+
+- Queried `/coins/markets` with the exact ids the app uses: the API
+  itself returns JUP at $0.000167 (market cap $167k, name "Jupiter
+  Project") and BONK at $0.00000212, while BTC ($59,621), ETH ($1,658)
+  and SOL ($72.26) come back correct. Our mapping is verified correct
+  (`normalizeMarket`: `current_price` → price, `market_cap` →
+  marketCap), so the wrong values are upstream CoinGecko data — the
+  `jupiter` id resolves to a tiny token called "Jupiter Project" — not
+  our bug. Per the task instruction, the markets strip (`#markets`) was
+  hidden with injected CSS in the recording browser session only, so the
+  video never shows wrong prices as if they were right. The deployed
+  demo still shows the strip with the upstream values.
+
+**Still open**
+
+- Upload the video (YouTube/Loom/X, public link) — the user does this.
+- Submission text + Superteam Earn submit (target 14 Dec; user presses
+  submit).
