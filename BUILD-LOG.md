@@ -22,12 +22,14 @@
   BTC $59,716, ETH $1,660.2, SOL $72.26, JUP $0.2391, BONK $0.00000212,
   WIF $0.1363. Tests pass, `verify-static` all checks pass.
 - **Push**: text files repushed to `leoohya/longtail-edge` (main) via
-  `github push-files` (see sync record), including the new
-  `docs/demo-script.md` and `scripts/record-demo.mjs`. `demo-video.mp4`
-  stays out of the repo (large binary). Remote head at push time was
-  `1c85a9d` (browser PNG commit); reconciled per snapshot-push.md —
-  that commit touched only `docs/screenshots/*.png`, so no text-path
-  divergence.
+  `github push-files`, commit `bf8e48eb` (28 text paths, see sync
+  record), including the new `docs/demo-script.md` and
+  `scripts/record-demo.mjs`. `demo-video.mp4` stays out of the repo
+  (large binary). Remote head at push time was `1c85a9d` (browser PNG
+  commit); reconciled per snapshot-push.md — that commit touched only
+  `docs/screenshots/*.png`, so no text-path divergence. Public demo
+  verified after the Pages rebuild: page + `data.json` HTTP 200,
+  snapshot 08:25 WIB, strip shows JUP $0.2391 (mcap $794M).
 
 **Still open**
 
